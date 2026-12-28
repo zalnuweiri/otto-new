@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}figure{margin:0;position:relative}.scene-canvas,canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<figure id="f"><div class="scene-canvas"></div></figure>
+<script type="module">
+// Dev-only page: renders the poster stills in public/img. Not part of the build.
+import * as S from '/src/scenes.js';
+import { mount, THREE } from '/src/engine.js';
+const q = new URLSearchParams(location.search), f = document.getElementById('f');
+f.style.width = q.get('w') + 'px'; f.style.height = q.get('h') + 'px';
+const build = q.get('eye') ? (c) => { const w = S[q.get('s')](c); const n = (k) => q.get(k).split(',').map(Number); w.view = { ...w.view, eye: n('eye'), look: n('look'), fov: +q.get('fov'), aspect: 0.1, fog: q.get('fog') ? n('fog') : w.view.fog }; return w; } : S[q.get('s')];
+const m = mount(f, build, { still: true, dpr: +(q.get('dpr') || 1), warm: +(q.get('warm') || 14) });
+if (q.get('plain')) m.scene.traverse((o) => { if (o.userData.hud) o.visible = false; });
+m.draw();
+window.boxes = () => {
+  const out = [], W = +q.get('w'), H = +q.get('h'), v = new THREE.Vector3(), dims = { car: [2.2, 1, 1], van: [2.7, 1.4, 1.1], truck: [5.2, 1.95, 1.25] };
+  const put = (x, z, h, [L, T, D], kind) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9, beh = false; for (const i of [-1, 1]) for (const j of [-1, 1]) for (const y of [0, T + 0.15]) { v.set(x + (i * L / 2) * Math.cos(h) - (j * D / 2) * Math.sin(h), y, z + (i * L / 2) * Math.sin(h) + (j * D / 2) * Math.cos(h)).project(m.cam); if (v.z > 1) beh = true; const X = (v.x + 1) / 2 * W, Y = (1 - v.y) / 2 * H; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); } if (!beh && c > 0 && a < W && d > 0 && b < H) out.push({ kind, x: +a.toFixed(1), y: +b.toFixed(1), w: +(c - a).toFixed(1), h: +(d - b).toFixed(1) }); };
+  (m.world.vehicles || []).forEach((c) => put(c.x, c.z, c.h, dims[c.kind], c.kind)); (m.world.people || []).forEach((p) => put(p.x, p.z, 0, [0.5, 1.45, 0.5], 'person')); return out;
+};
+window.ready = true;
+</script>

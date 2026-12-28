@@ -1,0 +1,16 @@
+# Installed and generated
+node_modules
+dist
+.vite
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local tools and system files
+.netlify
+.idea
+.impeccable
+.DS_Store
