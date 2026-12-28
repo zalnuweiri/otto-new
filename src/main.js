@@ -63,7 +63,9 @@ card.addEventListener('click', (e) => {
 /* Deployment map: regions, never sites */
 (() => {
   const svg = $('[data-world]'); svg.setAttribute('viewBox', `0 0 ${world.w} ${world.h}`);
-  const path = [0, 1, 2, 3].map((g) => world.dots.filter((d) => d[2] === g).map(([x, y]) => `M${x} ${y}h0`).join(''));
+  // the North American crossing: a small cluster around pin 1, indicative rather than a site
+  const group = ([x, y, g]) => (g === 1 && Math.hypot(x - 210, y - 105) < 15 ? 2 : g);
+  const path = [0, 1, 2, 3].map((g) => world.dots.filter((d) => group(d) === g).map(([x, y]) => `M${x} ${y}h0`).join(''));
   const pin = (n, x, y, lx, name, end) => `<g class="wpin"><path d="M${x} ${y}V${y - 40}H${lx}"/><circle cx="${x}" cy="${y}" r="4"/><g transform="translate(${lx} ${y - 40})"><circle class="wn" r="12"/><text class="wnum" y="4.4" text-anchor="middle">${n}</text><text x="${end ? -20 : 20}" y="5" text-anchor="${end ? 'end' : 'start'}">${name}</text></g></g>`;
   svg.innerHTML = path.map((d, g) => `<path class="wd wd-${g}" d="${d}"/>`).join('') + pin(1, 210, 105, 250, 'North America') + pin(2, 262, 192, 330, 'Southeast USA') + pin(3, 864, 226, 820, 'Middle East', true);
 })();
