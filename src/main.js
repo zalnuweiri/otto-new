@@ -60,6 +60,23 @@ card.addEventListener('click', (e) => {
   live.corridor?.world.set(act); live.corridor?.settle();
 });
 
+/* Demo or real footage, in the same place. Footage downloads only when it is chosen */
+const tabs = $$('.view-switch [role=tab]'), footage = $('#view-footage video');
+function view(tab, focus) {
+  tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $(`#${t.getAttribute('aria-controls')}`).hidden = !on; });
+  if (focus) tab.focus();
+  if (tab.id === 'tab-footage') { if (!reduced) footage.play().catch(() => {}); } else footage.pause();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => view(t));
+  t.addEventListener('keydown', (e) => { if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); view(tabs[1 - i], true); } });
+});
+$$('[data-seek]').forEach((b) => b.addEventListener('click', () => {
+  const go = () => { footage.currentTime = +b.dataset.seek; footage.play().catch(() => {}); };
+  if (footage.readyState) go(); else { footage.addEventListener('loadedmetadata', go, { once: true }); footage.load(); }
+}));
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) footage.pause(); }).observe(footage);
+
 /* Deployment map: regions, never sites */
 (() => {
   const svg = $('[data-world]'); svg.setAttribute('viewBox', `0 0 ${world.w} ${world.h}`);

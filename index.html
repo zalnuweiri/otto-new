@@ -14,6 +14,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l9.7-6.2a.8.8 0 0 0 0-1.4L7.2 3.1a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.2"/><path d="M13 13l4 4"/></g></symbol>
 </svg>
@@ -115,7 +116,7 @@
       <div class="flow-body"><div class="k">Act</div><h3>Operations</h3><p>Alerts, analytics and search that feed the people and systems who respond.</p></div>
     </li>
   </ol>
-  <p class="flow-foot"><b>Real time, not after the fact.</b> The layer works on live streams, so you see operations as they unfold.</p>
+  <p class="flow-foot m-skip"><b>Real time, not after the fact.</b> The layer works on live streams, so you see operations as they unfold.</p>
 </section>
 
 <!-- INDUSTRIES -->
@@ -219,8 +220,12 @@
     <div class="eyebrow">In the Field</div>
     <h2 class="section-title">See it working.</h2>
     <p class="section-sub">Built to support operators, not replace them. Vision agents watch every feed and bring the right one forward; a person makes the call. Here, that person is you.</p>
+    <div class="view-switch" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" id="tab-demo" aria-controls="view-demo" aria-selected="true">Try the demo</button>
+      <button type="button" role="tab" id="tab-footage" aria-controls="view-footage" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch real footage</button>
+    </div>
   </div>
-  <div class="ops">
+  <div class="ops" id="view-demo" role="tabpanel" aria-labelledby="tab-demo">
     <div class="ops-stage">
       <figure class="scene" data-scene="corridor" data-video="02-alert-to-action" role="img" aria-label="Illustration: a highway corridor with a stalled vehicle in lane 2, flagged for an operator to review.">
         <img class="scene-poster" src="/img/corridor.webp" alt="" width="1400" height="800" loading="lazy">
@@ -241,7 +246,7 @@
         <p class="sr" role="status" data-i-live></p>
       </div>
     </div>
-    <div class="board">
+    <div class="board m-skip">
       <h3>Incident board</h3>
       <table>
         <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Status</th></tr></thead>
@@ -253,6 +258,19 @@
         </tbody>
       </table>
       <p class="board-note">Every alert is reviewed by a person. The system informs decisions; operators make them.</p>
+    </div>
+  </div>
+  <div class="ops ops-footage" id="view-footage" role="tabpanel" aria-labelledby="tab-footage" hidden>
+    <div class="ops-stage">
+      <video src="/video/stalled-vehicle-detection.mp4" poster="/video/stalled-vehicle-detection.webp" width="848" height="478" controls muted loop playsinline preload="none" aria-label="Recorded highway camera footage. Two stopped vehicles on the shoulder are outlined in red and labelled as stalled while traffic passes."></video>
+    </div>
+    <div class="board">
+      <h3>Stalled vehicles, picked out of moving traffic</h3>
+      <p>Recorded highway camera footage. Each stopped vehicle on the shoulder is outlined and timed while traffic keeps moving past it.</p>
+      <ul class="moments">
+        <li><button type="button" data-seek="6.5"><span>0:07</span>First vehicle flagged</button></li>
+        <li><button type="button" data-seek="15.5"><span>0:16</span>Second vehicle flagged</button></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -280,8 +298,8 @@
   </div>
   <div class="why-grid">
     <div class="why-item"><h3>Accuracy you can rely on</h3><p>Agents tuned to your environment, so alerts are worth acting on.</p></div>
-    <div class="why-item"><h3>Works with what you have</h3><p>Runs on your existing cameras and sensors, with no rip-and-replace.</p></div>
-    <div class="why-item"><h3>Within your own infrastructure</h3><p>Processing stays on your side, with video under your control.</p></div>
+    <div class="why-item m-skip"><h3>Works with what you have</h3><p>Runs on your existing cameras and sensors, with no rip-and-replace.</p></div>
+    <div class="why-item m-skip"><h3>Within your own infrastructure</h3><p>Processing stays on your side, with video under your control.</p></div>
     <div class="why-item"><h3>Fitted to each customer</h3><p>A dedicated team shapes agents and dashboards around your operation.</p></div>
   </div>
 </section>

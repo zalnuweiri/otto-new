@@ -9,3 +9,4 @@ Built on the chosen `ottonomi-v2 (2).html` design.
     `03-metaciti-live-map.mp4` (MetaCiti), `04-globeye-site-map.mp4` (Globeye)
 - Industry photos: replace the files in `public/img/industry-*.webp` (16:9), keeping the names.
 - `stills.html` and `scripts/` only regenerate illustrations; they are not published.
+- The "Watch real footage" clip is `public/video/stalled-vehicle-detection.mp4`; its still is the `.webp` beside it.
